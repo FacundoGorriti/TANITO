@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TANITO Burgers</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-main">TANITO</span>
+            <span class="logo-sub">Burger House</span>
+        </div>
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Menú</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <button class="btn btn-outline" onclick="scrollToMenu()">Ver menú</button>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="hero-label">Sabor casero · Noche de amigos</p>
+                <h1 class="hero-title">TANITO BURGER</h1>
+                <p class="hero-subtitle">
+                    Hamburguesas explosivas de sabor, pan suave y la mejor combinación de quesos.
+                    Hacé tu pedido online y te lo llevamos calentito.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToMenu()">Ver hamburguesas</button>
+                    <button class="btn btn-ghost" onclick="scrollToContact()">Ubicación & horarios</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-badge">Nuevo</div>
+                <img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hamburguesa TANITO" />
+                <div class="hero-tagline">
+                    <span>Smash burger</span>
+                    <span class="hero-tagline-accent">queso + bacon + salsa TANITO</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU / CARRUSEL -->
+        <section id="menu" class="menu-section">
+            <div class="section-header">
+                <span class="section-label">Menú estrella</span>
+                <h2>Hamburguesas TANITO</h2>
+                <p>Elegí tus favoritas, agregalas al carrito y mandá tu pedido directo por WhatsApp.</p>
+            </div>
+
+            <div class="menu-layout">
+                <div class="carousel-wrapper">
+                    <button class="carousel-btn left" onclick="moveCarousel(-1)">&#10094;</button>
+                    <div id="burgerCarousel" class="cards-row">
+                        <!-- Las tarjetas se generan también por JS, pero dejamos markup de fallback -->
+                        <article class="card" data-id="cheddar">
+                            <div class="card-img"></div>
+                            <h3>Cheddar</h3>
+                            <p>Smash doble carne, lluvia de cheddar y salsa TANITO.</p>
+                            <div class="card-bottom">
+                                <span class="price">$4.500</span>
+                                <button class="btn btn-small" onclick="addToCart('cheddar')">Agregar</button>
+                            </div>
+                        </article>
+
+                        <article class="card" data-id="blu">
+                            <div class="card-img"></div>
+                            <h3>Blu</h3>
+                            <p>Carne grillada, queso azul, cebolla caramelizada y rúcula.</p>
+                            <div class="card-bottom">
+                                <span class="price">$4.800</span>
+                                <button class="btn btn-small" onclick="addToCart('blu')">Agregar</button>
+                            </div>
+                        </article>
+
+                        <article class="card" data-id="pork">
+                            <div class="card-img"></div>
+                            <h3>Pork</h3>
+                            <p>Blend de cerdo desmechado, bbq ahumada y coleslaw.</p>
+                            <div class="card-bottom">
+                                <span class="price">$5.000</span>
+                                <button class="btn btn-small" onclick="addToCart('pork')">Agregar</button>
+                            </div>
+                        </article>
+
+                        <article class="card" data-id="bacon">
+                            <div class="card-img"></div>
+                            <h3>Bacon</h3>
+                            <p>Doble carne, cheddar, mucho bacon crocante y salsa house.</p>
+                            <div class="card-bottom">
+                                <span class="price">$4.900</span>
+                                <button class="btn btn-small" onclick="addToCart('bacon')">Agregar</button>
+                            </div>
+                        </article>
+
+                        <article class="card" data-id="chessa">
+                            <div class="card-img"></div>
+                            <h3>Chessa Nostra</h3>
+                            <p>Estilo italiano: provolone, pesto suave y tomate confitado.</p>
+                            <div class="card-bottom">
+                                <span class="price">$5.200</span>
+                                <button class="btn btn-small" onclick="addToCart('chessa')">Agregar</button>
+                            </div>
+                        </article>
+                    </div>
+                    <button class="carousel-btn right" onclick="moveCarousel(1)">&#10095;</button>
+                </div>
+
+                <!-- CARRITO -->
+                <aside class="cart">
+                    <h3>Tu pedido</h3>
+                    <ul id="cart-items" class="cart-items">
+                        <li class="cart-empty">Todavía no agregaste hamburguesas.</li>
+                    </ul>
+                    <div class="cart-footer">
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <span id="cart-total">$0</span>
+                        </div>
+                        <label class="cart-label" for="payment">Método de pago</label>
+                        <select id="payment" class="cart-select">
+                            <option value="efectivo">Efectivo</option>
+                            <option value="transferencia">Transferencia</option>
+                            <option value="tarjeta">Tarjeta de crédito/débito</option>
+                        </select>
+                        <label class="cart-label" for="notes">Notas para TANITO</label>
+                        <textarea id="notes" class="cart-notes" placeholder="Sin cebolla, agregar ketchup, etc."></textarea>
+
+                        <button class="btn btn-primary full" onclick="sendWhatsApp()">
+                            Enviar pedido por WhatsApp
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- BENEFICIOS -->
+        <section id="beneficios" class="benefits-section">
+            <div class="section-header">
+                <span class="section-label">Tanito delivery</span>
+                <h2>¿Por qué pedir en TANITO?</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <article class="benefit-card">
+                    <div class="benefit-icon">🚚</div>
+                    <h3>Delivery free</h3>
+                    <p>Si vivís a menos de 1.5 km no pagás envío.</p>
+                </article>
+                <article class="benefit-card">
+                    <div class="benefit-icon">🔥</div>
+                    <h3>Pedido caliente</h3>
+                    <p>Salimos con tu pedido apenas está listo, sin vueltas.</p>
+                </article>
+                <article class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Entrega rápida</h3>
+                    <p>Equipo de delivery que conoce todas las calles del barrio.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACTO / FOOTER -->
+        <footer id="contacto" class="footer">
+            <div class="footer-top">
+                <div class="footer-block">
+                    <h2 class="footer-title">Contacto</h2>
+                    <p>Hace tu pedido por WhatsApp o escribinos para reservas.</p>
+                    <div class="footer-contact-row">
+                        <span>Instagram:</span>
+                        <span>@tanito.burger</span>
+                    </div>
+                    <div class="footer-contact-row">
+                        <span>WhatsApp:</span>
+                        <span>+54 9 3873 53-5343</span>
+                    </div>
+                    <div class="footer-contact-row">
+                        <span>Email:</span>
+                        <span>tanito.burger@gmail.com</span>
+                    </div>
+                </div>
+
+                <div class="footer-block">
+                    <h3>Horarios</h3>
+                    <p><strong>Lunes:</strong> Cerrado</p>
+                    <p><strong>Martes a Viernes:</strong> 20:00 a 00:00</p>
+                    <p><strong>Sábado y Domingo:</strong> 20:00 a 02:00</p>
+                </div>
+
+                <div class="footer-block">
+                    <h3>Estamos en</h3>
+                    <p><strong>Tartagal</strong></p>
+                    <p>Barrio a definir · Salta</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2025 TANITO Burger · Todos los derechos reservados</span>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
